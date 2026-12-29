@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALMAX · Una estrategia clara para tu propiedad</title>
+<meta name="claude:search" content="Landing page de ALMAX Inmobiliaria para captar propietarios en Arequipa, Perú, que quieren vender su inmueble. Logo y fotos reales de propiedades, cifras de resultados, proceso de venta en 7 pasos y un botón de WhatsApp. Página de una sola pantalla en azul marino y blanco, pensada para compartirse con cualquier persona sin necesidad de iniciar sesión.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#002670;
+    --navy-deep:#001233;
+    --nav-bg:#1a2030;
+    --ink:#101317;
+    --paper:#ffffff;
+    --mist:#F2F3F6;
+    --line:#e4e6ec;
+    --muted:#6b7280;
+    --font:'Inter', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:var(--font);
+    color:var(--ink);
+    background:var(--paper);
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;}
+  h1,h2,h3{margin:0;text-wrap:balance;font-weight:800;letter-spacing:-0.01em;}
+  .wrap{max-width:1140px;margin:0 auto;padding-inline:24px;}
+
+  /* ---- Nav ---- */
+  .nav{
+    position:sticky;top:0;z-index:30;
+    background:var(--nav-bg);
+  }
+  .nav .wrap{display:flex;align-items:center;gap:18px;height:72px;}
+  .brand{display:flex;align-items:center;gap:10px;flex:none;}
+  .brand img{height:28px;width:auto;}
+  .brand-text{display:flex;flex-direction:column;line-height:1.1;}
+  .brand-text b{font-weight:800;font-size:16px;color:#fff;letter-spacing:0.3px;}
+  .brand-text span{font-size:9px;letter-spacing:0.14em;color:#9099b5;}
+  .nav-divider{width:1px;height:30px;background:rgba(255,255,255,0.16);flex:none;}
+  .advisor-inline{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 auto;}
+  .advisor-avatar{
+    width:34px;height:34px;border-radius:50%;flex:none;overflow:hidden;
+    background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:13px;
+  }
+  .advisor-avatar img{width:100%;height:100%;object-fit:cover;}
+  .advisor-inline-text{line-height:1.2;min-width:0;flex:1 1 auto;}
+  .advisor-inline-text .nm{font-size:13.5px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px;}
+  .advisor-inline-text .rl{font-size:11px;color:#9099b5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px;}
+  .nav-links{display:flex;gap:28px;font-size:14.5px;color:#d7dae6;flex:1;justify-content:center;}
+  .nav-links a{text-decoration:none;white-space:nowrap;}
+  .nav-links a:hover{color:#fff;}
+  .nav-cta{
+    background:#fff;color:var(--ink);border:none;border-radius:999px;
+    padding:11px 22px;font-weight:600;font-size:14px;text-decoration:none;
+    white-space:nowrap;flex:none;
+  }
+  .nav-cta .short{display:none;}
+  @media (max-width:900px){ .nav-links{display:none;} .nav .wrap{justify-content:space-between;} }
+  @media (max-width:560px){
+    .brand-text{display:none;}
+    .nav-divider{display:none;}
+    .advisor-inline-text .rl{display:none;}
+    .advisor-inline-text .nm{max-width:34vw;}
+    .nav-cta{padding:9px 14px;font-size:12.5px;}
+    .nav-cta .full{display:none;}
+    .nav-cta .short{display:inline;}
+  }
+
+  /* ---- Hero ---- */
+  .hero{position:relative;color:#fff;overflow:hidden;min-height:620px;display:flex;align-items:center;}
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background-image:url('assets/almax-fachada-san-jose.jpg');
+    background-size:cover;background-position:center 30%;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(100deg, rgba(10,12,16,0.92) 10%, rgba(10,12,16,0.55) 55%, rgba(10,12,16,0.15) 100%);
+  }
+  .hero .wrap{position:relative;z-index:1;padding:64px 24px 120px;width:100%;}
+  .hero h1{font-size:clamp(34px,5.4vw,56px);line-height:1.08;max-width:740px;}
+  .hero p.lead{font-size:18px;line-height:1.6;color:#dfe1e8;max-width:600px;margin-top:20px;}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px;}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;
+    padding:14px 24px;border-radius:999px;font-weight:600;font-size:15px;
+    text-decoration:none;border:1px solid transparent;cursor:pointer;
+  }
+  .btn-primary{background:#fff;color:var(--ink);}
+  .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,0.4);}
+  .btn svg{width:19px;height:19px;flex:none;}
+
+  .hero-card{
+    position:absolute;right:24px;bottom:-1px;z-index:1;
+    max-width:340px;background:rgba(14,17,23,0.82);backdrop-filter:blur(6px);
+    border-top-left-radius:18px;padding:28px 26px;
+  }
+  .hero-card .big{font-size:40px;font-weight:800;}
+  .hero-card p{font-size:14px;color:#cfd3dd;line-height:1.55;margin-top:10px;}
+  .hero-card hr{border:none;border-top:1px solid rgba(255,255,255,0.14);margin:16px 0;}
+  @media (max-width:860px){
+    .hero{min-height:0;flex-direction:column;align-items:stretch;}
+    .hero .wrap{padding:48px 24px 40px;}
+    .hero-card{position:static;max-width:none;border-radius:14px;margin:0 24px 8px;}
+  }
+
+  /* ---- Section heading ---- */
+  .section{padding:84px 0;}
+  @media (max-width:760px){
+    .section{padding:52px 0;}
+    .stats-band,.steps,.why-grid,.quote,.gallery{margin-top:32px;}
+  }
+  .section.alt{background:var(--mist);}
+  .kicker{
+    font-size:13px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;
+    color:var(--navy);margin-bottom:12px;
+  }
+  .section h2{font-size:clamp(26px,3.4vw,38px);max-width:680px;}
+  .section p.sub{color:var(--muted);font-size:16px;line-height:1.6;max-width:620px;margin-top:14px;}
+
+  .intro-split{display:grid;grid-template-columns:0.9fr 1.1fr;gap:48px;align-items:start;}
+  @media (max-width:860px){ .intro-split{grid-template-columns:1fr;} }
+  .intro-split p{font-size:17px;line-height:1.65;color:var(--ink);}
+  .intro-split p.m{color:var(--muted);font-size:15.5px;margin-top:14px;}
+
+  /* ---- Stats band ---- */
+  .stats-band{background:var(--navy);border-radius:20px;margin-top:48px;overflow:hidden;}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));}
+  .stats-grid .cell{padding:34px 28px;border-right:1px solid rgba(255,255,255,0.14);}
+  .stats-grid .cell:last-child{border-right:none;}
+  .stats-grid .num{font-size:32px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums;}
+  .stats-grid .lbl{font-size:13px;color:#aebbe0;margin-top:8px;line-height:1.4;font-weight:400;}
+  @media (max-width:760px){
+    .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .stats-grid .cell{border-right:1px solid rgba(255,255,255,0.14);border-bottom:1px solid rgba(255,255,255,0.14);}
+  }
+
+  /* ---- Proceso ---- */
+  .steps{margin-top:48px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;}
+  .step{
+    background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--navy);border-radius:10px;padding:24px 22px;
+  }
+  .step .idx{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:11.5px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;
+    color:var(--navy);background:var(--mist);padding:5px 10px;border-radius:999px;margin-bottom:16px;
+  }
+  .step h3{font-size:17px;font-weight:700;color:var(--ink);}
+  .step p{font-size:14px;color:var(--muted);margin-top:8px;line-height:1.55;font-weight:400;}
+  .step.always{background:var(--navy);border-color:var(--navy);}
+  .step.always .idx{background:rgba(255,255,255,0.16);color:#fff;}
+  .step.always h3{color:#fff;}
+  .step.always p{color:#cfd8ef;}
+
+  @media (max-width:860px){ .steps{grid-template-columns:1fr 1fr;} }
+  @media (max-width:560px){ .steps{grid-template-columns:1fr;} }
+
+  /* ---- Por qué ---- */
+  .why-grid{margin-top:48px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;}
+  .why-card h4{font-size:12px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:var(--navy);margin:0 0 8px;}
+  .why-card h3{font-size:17px;font-weight:700;color:var(--ink);}
+  .why-card p{font-size:14px;color:var(--muted);line-height:1.6;margin-top:8px;font-weight:400;}
+  @media (max-width:860px){ .why-grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:560px){ .why-grid{grid-template-columns:1fr;} }
+
+  .quote{
+    margin-top:48px;font-size:19px;color:var(--ink);font-style:italic;font-weight:600;
+    max-width:620px;
+  }
+
+  /* ---- Galería ---- */
+  .gallery{margin-top:48px;display:grid;grid-template-columns:1.3fr 1fr;gap:16px;}
+  .gallery .big{grid-row:span 2;border-radius:14px;overflow:hidden;position:relative;min-height:340px;}
+  .gallery .small{border-radius:14px;overflow:hidden;position:relative;min-height:162px;}
+  .gallery img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;}
+  .gallery .cap{
+    position:absolute;left:14px;bottom:14px;z-index:2;
+    background:rgba(10,12,16,0.78);color:#fff;font-size:12.5px;font-weight:600;
+    padding:7px 12px;border-radius:999px;
+  }
+  @media (max-width:760px){
+    .gallery{grid-template-columns:1fr;}
+    .gallery .big{grid-row:auto;min-height:220px;}
+  }
+
+  /* ---- CTA final ---- */
+  .cta-final h2{max-width:560px;}
+  .cta-final p{color:var(--muted);margin-top:14px;font-size:16px;max-width:560px;line-height:1.6;font-weight:400;}
+  .cta-final .btn-primary{background:var(--navy);color:#fff;margin-top:28px;}
+
+  /* ---- Footer ---- */
+  footer{background:var(--nav-bg);color:#aebbe0;padding:40px 0 28px;}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:flex-start;}
+  footer .brand img{height:24px;}
+  footer .brand-text b{color:#fff;}
+  footer .cols{display:flex;gap:56px;flex-wrap:wrap;}
+  footer h4{font-size:12.5px;text-transform:uppercase;letter-spacing:0.07em;color:#7f8bb3;margin-bottom:10px;font-weight:700;}
+  footer a{text-decoration:none;color:#cfd8ef;font-size:14px;display:block;margin-bottom:8px;font-weight:400;}
+  footer .legal{margin-top:28px;border-top:1px solid rgba(255,255,255,0.08);padding-top:18px;font-size:12.5px;color:#6e7aa0;}
+
+  /* ---- WhatsApp flotante ---- */
+  .wa-float{
+    position:fixed;right:20px;bottom:20px;z-index:40;
+    background:#25D366;color:#fff;width:56px;height:56px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 10px 24px rgba(0,0,0,0.25);text-decoration:none;
+  }
+  .wa-float svg{width:27px;height:27px;}
+  .wa-float{transition:transform .2s ease,box-shadow .2s ease;}
+  .wa-float:hover{transform:translateY(-3px) scale(1.05);box-shadow:0 14px 28px rgba(0,0,0,0.3);}
+
+  /* ---- Animaciones sutiles ---- */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  @keyframes heroUp{ from{opacity:0;transform:translateY(22px);} to{opacity:1;transform:translateY(0);} }
+  .hero-anim{opacity:0;animation:heroUp .8s cubic-bezier(.2,.7,.2,1) forwards;}
+  .hero h1.hero-anim{animation-delay:.05s;}
+  .hero p.lead.hero-anim{animation-delay:.2s;}
+  .hero-ctas.hero-anim{animation-delay:.35s;}
+  .hero-card.hero-anim{animation-delay:.5s;}
+
+  .btn{transition:transform .2s ease,box-shadow .2s ease,background .2s ease;}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,0.12);}
+  .btn-ghost:hover{background:rgba(255,255,255,0.1);}
+
+  .step{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;}
+  .step:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(0,38,112,0.1);}
+  .step.always:hover{box-shadow:0 16px 32px rgba(0,0,0,0.22);}
+
+  .why-card{transition:transform .25s ease;}
+  .why-card:hover{transform:translateY(-3px);}
+
+  .gallery .big, .gallery .small{transition:box-shadow .25s ease;}
+  .gallery .big:hover, .gallery .small:hover{box-shadow:0 18px 36px rgba(0,16,56,0.22);}
+  .gallery img{transition:transform .5s ease;}
+  .gallery .big:hover img, .gallery .small:hover img{transform:scale(1.05);}
+
+  .stats-grid .cell{transition:background .25s ease;}
+  .stats-grid .cell:hover{background:rgba(255,255,255,0.05);}
+
+  .nav-cta, .advisor-avatar{transition:transform .2s ease;}
+  .nav-cta:hover{transform:translateY(-1px);}
+
+  .step.reveal,.why-card.reveal,.gallery .reveal{
+    transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1),box-shadow .25s ease;
+  }
+  .section{scroll-margin-top:72px;}
+
+  @media (prefers-reduced-motion: reduce){
+    .step.reveal,.why-card.reveal,.gallery .reveal{transition:none;}
+    .reveal{opacity:1;transform:none;transition:none;}
+    .hero-anim{opacity:1;animation:none;}
+    .btn:hover, .step:hover, .why-card:hover, .wa-float:hover{transform:none;}
+    .gallery img{transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <div class="brand">
+      <img src="assets/almax-logo-white.png" alt="Logo ALMAX">
+      <div class="brand-text"><b>ALMAX</b><span>INMOBILIARIA</span></div>
+    </div>
+    <div class="nav-divider"></div>
+    <div class="advisor-inline">
+      <div class="advisor-avatar" id="advisor-avatar">EA</div>
+      <div class="advisor-inline-text">
+        <div class="nm" id="advisor-name">Equipo ALMAX</div>
+        <div class="rl" id="advisor-role">Asesores inmobiliarios en Arequipa</div>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="#resultados">Resultados</a>
+      <a href="#proceso">Nuestro método</a>
+      <a href="#porque">Por qué ALMAX</a>
+    </div>
+    <a class="nav-cta" href="#proceso"><span class="full">Ver nuestro proceso</span><span class="short">Proceso</span></a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <h1 class="hero-anim">Tu propiedad merece una venta profesional.</h1>
+    <p class="lead hero-anim">En ALMAX convertimos la decisión de vender en un proceso claro, seguro y acompañado de principio a fin.</p>
+    <div class="hero-ctas hero-anim">
+      <a class="btn btn-primary" href="#proceso">Conoce cómo trabajaremos</a>
+      <a class="btn btn-ghost" href="#resultados">Ver nuestros resultados</a>
+    </div>
+  </div>
+  <div class="hero-card hero-anim">
+    <div class="big">+90%</div>
+    <p>de propiedades vendidas en menos de 90 días trabajando en exclusiva.</p>
+    <hr>
+    <p>Estrategia enfocada y comunicación constante en cada etapa.</p>
+  </div>
+</header>
+
+<section class="section" id="resultados">
+  <div class="wrap">
+    <div class="intro-split reveal">
+      <div>
+        <div class="kicker">Antes de comenzar</div>
+        <h2>Vender bien empieza con un plan.</h2>
+      </div>
+      <div>
+        <p>Tu inmueble no es una publicación más. Es un patrimonio que necesita precio correcto, presentación profesional, compradores calificados y negociación experta.</p>
+        <p class="m">Por eso no improvisamos. Trabajamos con un sistema estructurado que combina análisis de mercado, revisión documental, marketing inmobiliario y acompañamiento comercial hasta la firma en notaría.</p>
+      </div>
+    </div>
+
+    <div class="stats-band reveal">
+      <div class="stats-grid">
+        <div class="cell"><div class="num">+90</div><div class="lbl">cierres realizados durante los últimos tres años.</div></div>
+        <div class="cell"><div class="num">24 h</div><div class="lbl">para entregarte el estudio de mercado de tu propiedad.</div></div>
+        <div class="cell"><div class="num">+8.2K</div><div class="lbl">seguidores reales amplificando nuestra estrategia digital.</div></div>
+        <div class="cell"><div class="num">US$390K</div><div class="lbl">valor máximo entre las propiedades vendidas reportadas.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="proceso">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">Nuestro proceso</div>
+      <h2>Así cuidaremos cada etapa de tu venta.</h2>
+      <p class="sub">Un recorrido transparente para que sepas qué hacemos, por qué lo hacemos y qué sigue en cada momento.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step reveal">
+        <div class="idx">01 · Diagnóstico</div>
+        <h3>Revisión técnica y legal</h3>
+        <p>Validamos la situación del inmueble y anticipamos observaciones antes de salir al mercado.</p>
+      </div>
+      <div class="step reveal">
+        <div class="idx">02 · Precio</div>
+        <h3>Estudio de mercado</h3>
+        <p>En menos de 24 horas definimos una estrategia de precio realista y competitiva.</p>
+      </div>
+      <div class="step reveal">
+        <div class="idx">03 · Imagen</div>
+        <h3>Fotos profesionales</h3>
+        <p>Presentamos tu propiedad con una imagen que eleva su percepción y genera interés.</p>
+      </div>
+      <div class="step reveal">
+        <div class="idx">04 · Difusión</div>
+        <h3>Publicidad segmentada</h3>
+        <p>Activamos campañas y contenidos dirigidos a compradores con intención real.</p>
+      </div>
+      <div class="step reveal">
+        <div class="idx">05 · Filtro</div>
+        <h3>Visitas calificadas</h3>
+        <p>Coordinamos visitas solo con interesados previamente filtrados por nuestro equipo.</p>
+      </div>
+      <div class="step reveal">
+        <div class="idx">06 · Acuerdo</div>
+        <h3>Negociación profesional</h3>
+        <p>Defendemos el valor de tu propiedad y ordenamos cada condición de la operación.</p>
+      </div>
+      <div class="step reveal">
+        <div class="idx">07 · Cierre</div>
+        <h3>Firma segura</h3>
+        <p>Te acompañamos en documentos, coordinación y notaría hasta completar la venta.</p>
+      </div>
+      <div class="step always reveal">
+        <div class="idx">Siempre</div>
+        <h3>Información constante</h3>
+        <p>Recibes reportes quincenales y comunicación clara durante todo el proceso.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="porque">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">Por qué ALMAX</div>
+      <h2>Más que publicar: nos hacemos responsables del proceso.</h2>
+      <p class="sub">Nuestro compromiso es reducir la incertidumbre y darte criterio para tomar decisiones.</p>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <h4>Alcance real</h4>
+        <h3>Marketing con estrategia</h3>
+        <p>Tu propiedad llega a una comunidad activa y a campañas segmentadas diseñadas para generar conversaciones útiles.</p>
+      </div>
+      <div class="why-card reveal">
+        <h4>Seguridad</h4>
+        <h3>Acompañamiento legal y comercial</h3>
+        <p>Ordenamos documentos, condiciones y coordinaciones para que avances sin riesgos innecesarios.</p>
+      </div>
+      <div class="why-card reveal">
+        <h4>Demanda</h4>
+        <h3>Compradores activos</h3>
+        <p>Trabajamos con una base de datos de personas con requerimientos reales y necesidades concretas.</p>
+      </div>
+    </div>
+
+    <div class="quote reveal">"Un solo equipo, un plan claro y la tranquilidad de saber qué está pasando."</div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">Presentación profesional</div>
+      <h2>Una imagen que hace justicia al valor de tu inmueble.</h2>
+      <p class="sub">Fotografía, selección de atributos y comunicación visual pensadas para destacar lo que hace especial a cada propiedad.</p>
+    </div>
+
+    <div class="gallery">
+      <div class="big reveal">
+        <img src="assets/almax-terraza.jpg" alt="Terraza de propiedad fotografiada por ALMAX">
+        <span class="cap">Terraza presentada con amplitud y contexto</span>
+      </div>
+      <div class="small reveal">
+        <img src="assets/almax-sala.jpg" alt="Sala de propiedad fotografiada por ALMAX">
+        <span class="cap">Interiores fotografiados con claridad</span>
+      </div>
+      <div class="small reveal">
+        <img src="assets/almax-cocina.jpg" alt="Cocina de propiedad fotografiada por ALMAX">
+        <span class="cap">Detalles que marcan la diferencia</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="wrap cta-final reveal">
+    <div class="kicker">El siguiente paso</div>
+    <h2>Conversemos sobre la mejor estrategia para tu propiedad.</h2>
+    <p>Si nuestra forma de trabajar encaja contigo, escríbenos y conversemos sobre tu propiedad, sin compromiso.</p>
+    <a class="btn btn-primary wa-link" id="wa-cta-final" href="https://wa.me/51967540933?text=Hola%2C%20quiero%20vender%20mi%20propiedad%20en%20Arequipa" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.44 9.9-9.9S17.5 2 12.04 2zm5.8 14.17c-.24.68-1.4 1.3-1.93 1.38-.49.08-1.11.11-1.79-.11-.41-.13-.94-.3-1.62-.6-2.85-1.23-4.71-4.1-4.85-4.3-.14-.19-1.16-1.54-1.16-2.94 0-1.4.73-2.08.99-2.37.26-.28.57-.35.76-.35.19 0 .38 0 .55.01.18.01.42-.07.65.5.24.58.81 2 .88 2.14.07.14.12.31.02.5-.1.19-.15.31-.29.48-.14.17-.3.37-.43.5-.14.14-.29.29-.12.57.17.28.76 1.26 1.63 2.04 1.12 1 2.06 1.31 2.34 1.46.28.14.44.12.6-.07.17-.19.72-.84.91-1.12.19-.28.38-.24.65-.14.26.1 1.68.79 1.97.94.28.14.47.21.54.33.07.12.07.68-.17 1.36z"/></svg>
+      <span id="wa-cta-label">Escríbenos al 967 540 933</span>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand">
+      <img src="assets/almax-logo-white.png" alt="Logo ALMAX">
+      <div class="brand-text"><b>ALMAX</b><span>INMOBILIARIA</span></div>
+    </div>
+    <div class="cols">
+      <div>
+        <h4>Contacto</h4>
+        <a class="wa-link" id="wa-footer" href="https://wa.me/51967540933" target="_blank" rel="noopener"><span id="wa-footer-label">WhatsApp 967 540 933</span></a>
+        <a href="mailto:almaxinmobiliaria@gmail.com">almaxinmobiliaria@gmail.com</a>
+      </div>
+      <div>
+        <h4>Redes</h4>
+        <a href="https://www.tiktok.com/@almax_inmobiliaria" target="_blank" rel="noopener">@almax_inmobiliaria</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap legal">
+    ALMAX Inmobiliaria · Arequipa, Perú
+  </div>
+</footer>
+
+<a class="wa-float" id="wa-float" href="https://wa.me/51967540933?text=Hola%2C%20quiero%20vender%20mi%20propiedad%20en%20Arequipa" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.44 9.9-9.9S17.5 2 12.04 2zm5.8 14.17c-.24.68-1.4 1.3-1.93 1.38-.49.08-1.11.11-1.79-.11-.41-.13-.94-.3-1.62-.6-2.85-1.23-4.71-4.1-4.85-4.3-.14-.19-1.16-1.54-1.16-2.94 0-1.4.73-2.08.99-2.37.26-.28.57-.35.76-.35.19 0 .38 0 .55.01.18.01.42-.07.65.5.24.58.81 2 .88 2.14.07.14.12.31.02.5-.1.19-.15.31-.29.48-.14.17-.3.37-.43.5-.14.14-.29.29-.12.57.17.28.76 1.26 1.63 2.04 1.12 1 2.06 1.31 2.34 1.46.28.14.44.12.6-.07.17-.19.72-.84.91-1.12.19-.28.38-.24.65-.14.26.1 1.68.79 1.97.94.28.14.47.21.54.33.07.12.07.68-.17 1.36z"/></svg>
+</a>
+
+<script>
+(function(){
+  // Datos de cada asesor: agrega uno por línea. La parte después de "#" en el link
+  // de cada asesor debe coincidir con su clave aquí (sin tildes ni espacios).
+  var ASESORES = {
+    default: {
+      nombre: "Equipo ALMAX",
+      cargo: "Asesores inmobiliarios en Arequipa",
+      iniciales: "EA",
+      foto: null,
+      whatsapp: "51967540933"
+    },
+    edgardo: {
+      nombre: "Edgardo Ayme",
+      cargo: "Asesor en ALMAX Inmobiliaria",
+      iniciales: "EA",
+      foto: "assets/asesor-edgardo.jpg",
+      whatsapp: "51930545496"
+    },
+    alexander: {
+      nombre: "Alexander Benites",
+      cargo: "Broker en ALMAX Inmobiliaria",
+      iniciales: "AB",
+      foto: "assets/asesor-alexander.jpg",
+      whatsapp: "51925699921"
+    },
+    marco: {
+      nombre: "Marco Benites",
+      cargo: "Broker en ALMAX Inmobiliaria",
+      iniciales: "MB",
+      foto: "assets/asesor-marco.jpg",
+      whatsapp: "51952367432"
+    },
+    gina: {
+      nombre: "Gina Quintos",
+      cargo: "Asesora en ALMAX Inmobiliaria",
+      iniciales: "GQ",
+      foto: "assets/asesor-gina.jpg",
+      whatsapp: "51906947796"
+    }
+  };
+
+  function slugify(h){
+    return (h || "").replace("#", "").trim().toLowerCase();
+  }
+
+  // Anclas de secciones (menú y botones internos): no deben "borrar" al asesor
+  var SECCIONES = ["resultados", "proceso", "porque"];
+
+  function render(isInitial){
+    var slug = slugify(location.hash);
+    if (!isInitial && SECCIONES.indexOf(slug) !== -1) {
+      // es un enlace de sección (ej. #proceso), no un asesor: no tocar la presentación
+      return;
+    }
+    var a = ASESORES[slug] || ASESORES.default;
+
+    document.getElementById("advisor-name").textContent = a.nombre;
+    document.getElementById("advisor-role").textContent = a.cargo;
+
+    var avatarEl = document.getElementById("advisor-avatar");
+    if (a.foto) {
+      avatarEl.innerHTML = '<img src="' + a.foto + '" alt="Foto de ' + a.nombre + '">';
+    } else {
+      avatarEl.textContent = a.iniciales || "AL";
+    }
+
+    var msg = encodeURIComponent("Hola " + a.nombre.split(" ")[0] + ", quiero vender mi propiedad en Arequipa");
+    var link = "https://wa.me/" + a.whatsapp + "?text=" + msg;
+    var linkPlain = "https://wa.me/" + a.whatsapp;
+    var visible = "+" + a.whatsapp.replace(/^51/, "51 ").replace(/(\d{3})(\d{3})(\d{3})$/, "$1 $2 $3");
+
+    document.getElementById("wa-float").href = link;
+    document.getElementById("wa-cta-final").href = link;
+    document.getElementById("wa-cta-label").textContent = "Escríbenos al " + visible;
+    document.getElementById("wa-footer").href = linkPlain;
+    document.getElementById("wa-footer-label").textContent = "WhatsApp " + visible;
+  }
+
+  render(true);
+  window.addEventListener("hashchange", function(){ render(false); });
+
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Los enlaces internos no cambian la URL: si lo hicieran, se perdería el #asesor al recargar o compartir
+  document.querySelectorAll('a[href^="#"]').forEach(function(link){
+    link.addEventListener("click", function(ev){
+      var target = document.getElementById(link.getAttribute("href").slice(1));
+      if (!target) return;
+      ev.preventDefault();
+      target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+    });
+  });
+
+  // Animación sutil al hacer scroll
+  var revealEls = document.querySelectorAll(".reveal");
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.filter(function(e){ return e.isIntersecting; }).forEach(function(entry, i){
+        io.unobserve(entry.target);
+        setTimeout(function(){ entry.target.classList.add("in"); }, i * 110);
+      });
+    }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+    revealEls.forEach(function(el){ io.observe(el); });
+  }
+})();
+</script>
+
+</body>
+</html>
